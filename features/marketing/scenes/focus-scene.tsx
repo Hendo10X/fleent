@@ -28,7 +28,7 @@ export function FocusScene() {
 
   return (
     <Miniature ref={ref} className="flex flex-col items-center gap-4">
-      <div className="relative flex size-36 items-center justify-center">
+      <div className="relative flex size-28 items-center justify-center sm:size-36">
         <svg
           viewBox="0 0 100 100"
           className="absolute inset-0 -rotate-90 fill-none"

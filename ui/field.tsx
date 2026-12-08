@@ -2,7 +2,7 @@ import { useId } from "react"
 import { clsx } from "clsx"
 
 const CONTROL =
-  "w-full rounded-control bg-surface px-3 font-sub text-body text-ink placeholder:text-ink-soft hover:bg-surface-hover focus:bg-surface focus:outline-2 focus:-outline-offset-2 focus:outline-ink aria-invalid:outline-2 aria-invalid:-outline-offset-2 aria-invalid:outline-red"
+  "w-full rounded-control bg-surface px-3 font-sub text-body text-ink max-sm:text-[16px] placeholder:text-ink-soft hover:bg-surface-hover focus:bg-surface focus:outline-2 focus:-outline-offset-2 focus:outline-ink aria-invalid:outline-2 aria-invalid:-outline-offset-2 aria-invalid:outline-red"
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input {...props} className={clsx(CONTROL, "h-11", className)} />

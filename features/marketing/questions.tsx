@@ -34,7 +34,7 @@ const QUESTIONS = [
 
 export function Questions() {
   return (
-    <section className="mt-32 grid gap-6 md:grid-cols-[1fr_2fr]">
+    <section className="mt-20 grid gap-6 sm:mt-32 md:grid-cols-[1fr_2fr]">
       <h2 className="text-section">Questions</h2>
       <div className="flex flex-col gap-2">
         {QUESTIONS.map(({ question, answer }) => (

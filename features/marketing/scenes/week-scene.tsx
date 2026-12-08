@@ -21,7 +21,7 @@ export function WeekScene() {
     <Miniature ref={ref}>
       <p className="text-ink-soft">Finished this week</p>
       <span className="text-title font-semibold">12 steps</span>
-      <div className="mt-4 flex h-28 items-end gap-2">
+      <div className="mt-3 flex h-24 items-end gap-2 sm:h-28">
         {DAYS.map(({ name, finished }, index) => (
           <div
             key={index}

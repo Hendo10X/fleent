@@ -14,7 +14,7 @@ export default function HomePage() {
       <Features />
       <Day />
       <Boundary />
-      <section className="mt-32">
+      <section className="mt-20 sm:mt-32">
         <SectionTitle title="Priced for students.">
           Start free. Upgrade when you want Fleent to do more of the starting.
         </SectionTitle>

@@ -43,7 +43,7 @@ const DETAILS = [
 
 export function Details() {
   return (
-    <section className="mt-32">
+    <section className="mt-20 sm:mt-32">
       <SectionTitle title="The small things, too." />
       <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
         {DETAILS.map(({ icon: Icon, title, body }) => (

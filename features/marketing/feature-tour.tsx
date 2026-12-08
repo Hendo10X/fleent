@@ -127,7 +127,7 @@ export function FeatureTour() {
             className="group grid scroll-mt-24 items-center gap-8 md:grid-cols-2 md:gap-16"
           >
             <div className="md:group-even:order-last">
-              <Stage tone={stop.tone} className="h-96 md:h-112">
+              <Stage tone={stop.tone} className="h-72 md:h-112">
                 {stop.scene}
               </Stage>
             </div>

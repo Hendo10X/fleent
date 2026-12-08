@@ -18,8 +18,8 @@ const TRUTHS = [
 
 export function Boundary() {
   return (
-    <section className="mt-32 grid items-center gap-8 md:grid-cols-2 md:gap-16">
-      <Stage tone="orange" className="h-112">
+    <section className="mt-20 grid items-center gap-8 sm:mt-32 md:grid-cols-2 md:gap-16">
+      <Stage tone="orange" className="h-76 md:h-112">
         <RefusalScene />
       </Stage>
       <div>

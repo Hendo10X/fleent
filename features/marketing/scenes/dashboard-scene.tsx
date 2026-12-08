@@ -58,12 +58,7 @@ const LENGTHS = BEATS.map((beat) => beat.length)
 const STEPS = [
   "Open the rubric",
   "Pick one cause of the revolutions",
-  "Write one messy sentence about it",
-]
-
-const AFTER = [
-  ["Biology reading", "Monday"],
-  ["Email the lab partner", "Tuesday"],
+  "Write one messy sentence",
 ]
 
 const NAV = [
@@ -81,10 +76,10 @@ export function DashboardScene() {
     <div
       aria-hidden
       inert
-      className="w-full rounded-panel bg-orange px-4 pt-10 text-left select-none sm:px-12 sm:pt-16"
+      className="w-full overflow-hidden rounded-panel bg-linear-to-b from-orange to-orange bg-no-repeat p-5 text-left text-small select-none sm:bg-size-[100%_calc(100%-2px)] sm:px-12 sm:pt-16 sm:pb-0 sm:text-body"
     >
       <div ref={ref} className="relative mx-auto max-w-3xl">
-        <div className="flex h-112 overflow-hidden rounded-t-card bg-canvas sm:h-120">
+        <div className="flex overflow-hidden rounded-card bg-canvas sm:h-120 sm:rounded-b-none">
           <div className="hidden w-44 shrink-0 flex-col gap-1 bg-surface p-3 sm:flex">
             <div className="px-3 pt-1 pb-4">
               <Logo />
@@ -106,10 +101,10 @@ export function DashboardScene() {
             ))}
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-5 p-5 sm:p-8">
+          <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:gap-5 sm:p-8">
             <span
               data-spot="title"
-              className="self-start text-title font-semibold"
+              className="self-start text-lead font-semibold sm:text-title"
             >
               Hi, Maya
             </span>
@@ -118,17 +113,19 @@ export function DashboardScene() {
                 <span
                   key={step}
                   className={clsx(
-                    "h-2 flex-1 rounded-full transition-colors duration-300",
+                    "h-1.5 flex-1 rounded-full transition-colors duration-300 sm:h-2",
                     position < beat.done ? "bg-green" : "bg-surface-hover"
                   )}
                 />
               ))}
             </div>
-            <div className="rounded-card bg-surface p-5">
+            <div className="rounded-card bg-surface p-4 sm:p-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-small text-ink-soft">Due Friday</p>
-                  <span className="text-lead font-semibold">History essay</span>
+                  <span className="text-body font-semibold sm:text-lead">
+                    History essay
+                  </span>
                 </div>
                 <motion.span
                   data-spot="split"
@@ -140,7 +137,7 @@ export function DashboardScene() {
                   Break it down
                 </motion.span>
               </div>
-              <div className="mt-5 flex flex-col gap-4">
+              <div className="mt-3 flex flex-col gap-2.5 sm:mt-5 sm:gap-4">
                 {STEPS.map((step, position) => (
                   <div key={step} data-spot={`step-${position}`}>
                     <Appear
@@ -162,20 +159,21 @@ export function DashboardScene() {
                 ))}
               </div>
             </div>
-            <div className="flex flex-col gap-4 px-5">
-              {AFTER.map(([title, due], position) => (
-                <div
-                  key={title}
-                  data-spot={position === 0 ? "rest" : undefined}
-                  className="flex items-center gap-3"
-                >
-                  <CheckMark checked={false} />
-                  <span className="flex-1">{title}</span>
-                  <span className="font-sub text-small text-ink-soft">
-                    {due}
-                  </span>
-                </div>
-              ))}
+            <div className="flex flex-col gap-4 px-4 py-1 sm:px-5 sm:py-0">
+              <div data-spot="rest" className="flex items-center gap-3">
+                <CheckMark checked={false} />
+                <span className="flex-1">Biology reading</span>
+                <span className="font-sub text-small text-ink-soft">
+                  Monday
+                </span>
+              </div>
+              <div className="flex items-center gap-3 max-sm:hidden">
+                <CheckMark checked={false} />
+                <span className="flex-1">Email the lab partner</span>
+                <span className="font-sub text-small text-ink-soft">
+                  Tuesday
+                </span>
+              </div>
             </div>
           </div>
         </div>

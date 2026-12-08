@@ -52,6 +52,24 @@
   --font-sub: var(--font-geist);
 }
 
+/* Phones: headings stay big, reading text comes down a notch. */
+@media (width < 40rem) {
+  :root {
+    --text-small: 12px;
+    --text-small--line-height: 18px;
+    --text-body: 14px;
+    --text-body--line-height: 22px;
+    --text-lead: 16px;
+    --text-lead--line-height: 24px;
+    --text-title: 24px;
+    --text-title--line-height: 30px;
+    --text-section: 34px;
+    --text-section--line-height: 38px;
+    --text-display: 42px;
+    --text-display--line-height: 46px;
+  }
+}
+
 @layer base {
   html {
     scrollbar-gutter: stable;

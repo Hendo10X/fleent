@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Check } from "@phosphor-icons/react/ssr"
 import { Closing } from "@/features/marketing/closing"
-import { SectionTitle } from "@/features/marketing/parts"
+import { PageTitle, SectionTitle } from "@/features/marketing/parts"
 import { Plans } from "@/features/marketing/plans"
 import { Questions } from "@/features/marketing/questions"
 
@@ -24,15 +24,12 @@ const COMPARISON: { feature: string; from: (typeof PLAN_NAMES)[number] }[] = [
 export default function PricingPage() {
   return (
     <>
-      <header className="mx-auto mb-10 flex max-w-xl flex-col gap-4 text-center">
-        <h1 className="text-section sm:text-display">Priced for students.</h1>
-        <p className="text-lead text-ink-soft">
-          Start free. Upgrade when you want Fleent to do more of the starting.
-        </p>
-      </header>
+      <PageTitle title="Priced for students.">
+        Start free. Upgrade when you want Fleent to do more of the starting.
+      </PageTitle>
       <Plans />
 
-      <section className="mt-32">
+      <section className="mt-20 sm:mt-32">
         <SectionTitle title="Compare plans" />
         <table className="w-full text-left">
           <thead>

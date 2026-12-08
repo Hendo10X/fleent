@@ -1,7 +1,8 @@
 "use client"
 
+import { motion } from "motion/react"
 import { clsx } from "clsx"
-import { Appear, Miniature } from "@/features/marketing/scenes/stage"
+import { Miniature } from "@/features/marketing/scenes/stage"
 import { useBeats } from "@/features/marketing/scenes/use-beats"
 
 type Message = { from: "you" | "fleent"; text: string }
@@ -38,9 +39,12 @@ function Chat({ messages }: { messages: Message[] }) {
         const sameAsLast = messages[index - 1]?.from === from
         const sameAsNext = messages[index + 1]?.from === from
         return (
-          <Appear
+          <motion.div
             key={text}
-            when={beat > index}
+            initial={false}
+            animate={{ scale: beat > index ? 1 : 0 }}
+            transition={{ type: "spring", bounce: 0.15, duration: 0.35 }}
+            style={{ originX: from === "you" ? 1 : 0, originY: 1 }}
             className={clsx(
               "relative isolate max-w-[80%] px-3.5 py-2",
               index > 0 && (sameAsLast ? "mt-1" : "mt-3"),
@@ -49,7 +53,7 @@ function Chat({ messages }: { messages: Message[] }) {
           >
             <Bubble from={from} tail={!sameAsNext} />
             {text}
-          </Appear>
+          </motion.div>
         )
       })}
     </Miniature>

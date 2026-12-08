@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react"
 import { clsx } from "clsx"
+import { easeSnap } from "@/ui/motion-root"
 
 const TONES = {
   orange: "bg-orange",
@@ -15,7 +16,7 @@ export type Tone = keyof typeof TONES
 /** One flat color with one white screen on it. Decorative, so hidden. */
 export function Stage({
   tone,
-  className = "h-80",
+  className = "h-64 sm:h-80",
   children,
 }: {
   tone: Tone
@@ -51,7 +52,7 @@ export function Miniature({
     <div
       ref={ref}
       className={clsx(
-        "w-full max-w-72 rounded-card bg-canvas p-4 text-small",
+        "w-full max-w-64 rounded-card bg-canvas p-4 text-small sm:max-w-72",
         className
       )}
     >
@@ -60,7 +61,7 @@ export function Miniature({
   )
 }
 
-/** Keeps its space and arrives when the scene gets to it. */
+/** Keeps its space, then rises into it from behind a hard edge. */
 export function Appear({
   when,
   className,
@@ -71,13 +72,15 @@ export function Appear({
   children: React.ReactNode
 }) {
   return (
-    <motion.div
-      className={className}
-      initial={false}
-      animate={{ opacity: when ? 1 : 0, y: when ? 0 : 8 }}
-      transition={{ duration: when ? 0.45 : 0.15 }}
-    >
-      {children}
-    </motion.div>
+    <div className="overflow-hidden">
+      <motion.div
+        className={className}
+        initial={false}
+        animate={{ y: when ? "0%" : "110%" }}
+        transition={{ duration: when ? 0.4 : 0.2, ease: easeSnap }}
+      >
+        {children}
+      </motion.div>
+    </div>
   )
 }

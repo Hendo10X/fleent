@@ -1,3 +1,4 @@
+import { PageTitle } from "@/features/marketing/parts"
 import { DashboardScene } from "@/features/marketing/scenes/dashboard-scene"
 import { ButtonLink } from "@/ui/button"
 
@@ -5,9 +6,9 @@ const HEADLINE = "The hardest part, already done."
 
 export function Hero() {
   return (
-    <section className="flex flex-col items-center gap-6 text-center">
-      <h1 className="max-w-2xl text-section sm:text-display">
-        {HEADLINE.split(" ").map((word, index) => (
+    <section>
+      <PageTitle
+        title={HEADLINE.split(" ").map((word, index) => (
           <span key={word}>
             <span
               className="inline-block arrive"
@@ -17,12 +18,11 @@ export function Hero() {
             </span>{" "}
           </span>
         ))}
-      </h1>
-      <p className="max-w-lg text-lead text-ink-soft">
-        Upload your syllabus. Fleent plans the semester and starts the work. You
-        just keep going.
-      </p>
-      <div className="flex gap-2">
+      >
+        Upload your syllabus. Fleent plans the work and starts it. You keep
+        going.
+      </PageTitle>
+      <div className="-mt-4 flex justify-center gap-2 sm:-mt-7">
         <ButtonLink href="/signup" size="lg">
           Get started
         </ButtonLink>
@@ -30,7 +30,7 @@ export function Hero() {
           See how it works
         </ButtonLink>
       </div>
-      <div className="mt-10 w-full">
+      <div className="mt-10 sm:mt-16">
         <DashboardScene />
       </div>
     </section>

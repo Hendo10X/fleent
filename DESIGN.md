@@ -28,7 +28,11 @@ Instrument Sans for headings, labels and buttons. Geist for paragraphs and
 typed text (`font-sub`, automatic on `p`). Letter spacing is never changed.
 
 `small` 13, `body` 15, `lead` 17, `title` 28, `section` 36, `display` 60.
+On phones reading text drops a notch and headings stay big; change that in `globals.css`, never per element.
 App screens use `small`, `body`, `lead` and `title`; `display` is for one number.
+
+Headings and their support are centered on each other and balanced into even
+lines. Support copy stays under 80 characters so it always sets in two.
 
 ## Shape and motion
 
@@ -42,7 +46,8 @@ reduced motion. `press` gives a control its hover and pressed feedback.
 
 Cards on the landing page show the product using itself. A scene is a list of
 beats (`features/marketing/scenes`), plays only on screen, loops, and rests on
-its finished picture under reduced motion. One white screen, one idea.
+its finished picture under reduced motion. One white screen, one idea. Things rise
+from behind an edge or grow from a corner; they never fade in.
 
 ## App frame
 
