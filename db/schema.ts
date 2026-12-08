@@ -81,7 +81,9 @@ export const tasks = pgTable("tasks", {
   taskType: text("task_type"),
   difficulty: integer("difficulty"),
   firstAction: text("first_action"),
-  status: text("status").notNull().default("active"),
+  status: text("status", { enum: ["active", "completed"] })
+    .notNull()
+    .default("active"),
   startedAt: timestamp("started_at"),
   completedAt: timestamp("completed_at"),
   sortOrder: integer("sort_order").default(0).notNull(),
@@ -90,7 +92,7 @@ export const tasks = pgTable("tasks", {
    * breakdown. Null on standalone or top-level tasks.
    *
    * Deletion of a parent cascades to its children at the application layer
-   * (see `deleteTask` in `app/dashboard/actions.ts`).
+   * (see `features/tasks/actions.ts`).
    */
   parentId: text("parent_id"),
   createdAt: timestamp("created_at")

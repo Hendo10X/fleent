@@ -1,36 +1,37 @@
-import { Plus_Jakarta_Sans } from "next/font/google"
-
+import type { Metadata } from "next"
+import localFont from "next/font/local"
+import { MotionRoot } from "@/ui/motion-root"
+import { Toaster } from "@/ui/toaster"
 import "./globals.css"
-import { LenisProvider } from "@/components/lenis-provider"
-import { QueryProvider } from "@/components/providers/query-provider"
-import { cn } from "@/lib/utils";
-import { CookiePop } from "@/components/cookie-pop";
-import { Toaster } from "@/components/ui/sonner";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const instrument = localFont({
+  src: "./fonts/instrument-sans-latin-wght-normal.woff2",
+  weight: "400 700",
+  variable: "--font-instrument",
 })
+
+const geist = localFont({
+  src: "./fonts/geist-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-geist",
+})
+
+export const metadata: Metadata = {
+  title: { default: "Fleent", template: "%s · Fleent" },
+  description:
+    "Upload your syllabus. Fleent plans the semester and starts the work. You just keep going.",
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", plusJakartaSans.variable, "font-sans")}
-    >
+    <html lang="en" className={`${instrument.variable} ${geist.variable}`}>
       <body>
-        <QueryProvider>
-          <LenisProvider>
-            {children}
-            <CookiePop />
-            <Toaster />
-          </LenisProvider>
-        </QueryProvider>
+        <MotionRoot>{children}</MotionRoot>
+        <Toaster />
       </body>
     </html>
   )

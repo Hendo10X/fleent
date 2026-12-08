@@ -1,35 +1,22 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
-import { AuthShell } from "@/components/auth/auth-shell";
-import { SignupForm } from "@/components/auth/signup-form";
-import { auth } from "@/lib/auth";
+import type { Metadata } from "next"
+import { SignupForm } from "@/features/account/auth-form"
+import { AuthPage } from "@/features/account/auth-page"
+import { redirectIfSignedIn } from "@/features/account/session"
+
+export const metadata: Metadata = { title: "Create an account" }
 
 export default async function SignupPage() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (session) redirect("/dashboard");
-
+  await redirectIfSignedIn()
   return (
-    <AuthShell
-      eyebrow="Start small"
-      title="Create your Fleent account"
-      subtitle="Create your account to continue."
-      footer={
-        <>
-          Already have an account?{" "}
-          <Link
-            href="/login"
-            className="font-semibold text-fleent-ink underline underline-offset-4 hover:text-fleent-orange"
-          >
-            Log in
-          </Link>
-        </>
-      }
+    <AuthPage
+      title="Create your account"
+      other={{
+        question: "Already have an account?",
+        label: "Log in",
+        href: "/login",
+      }}
     >
       <SignupForm />
-    </AuthShell>
-  );
+    </AuthPage>
+  )
 }

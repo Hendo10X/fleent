@@ -1,13 +1,10 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
-import { NotesApp } from "@/components/dashboard/notes-app";
+import type { Metadata } from "next"
+import { requireUser } from "@/features/account/session"
+import { NotesScreen } from "@/features/notes/notes-screen"
+
+export const metadata: Metadata = { title: "Notes" }
 
 export default async function NotesPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
-
-  return (
-    <NotesApp storageKey={`fleent:dashboard:notes:${session.user.id}`} />
-  );
+  const user = await requireUser()
+  return <NotesScreen storageKey={`fleent:dashboard:notes:${user.id}`} />
 }

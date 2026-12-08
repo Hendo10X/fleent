@@ -1,5 +1,5 @@
-import { createRouteHandler } from "uploadthing/next";
+import { createRouteHandler } from "uploadthing/next"
 
-import { uploadRouter } from "@/lib/uploadthing";
+import { uploadRouter } from "@/features/account/avatar-upload"
 
-export const { GET, POST } = createRouteHandler({ router: uploadRouter });
+export const { GET, POST } = createRouteHandler({ router: uploadRouter })

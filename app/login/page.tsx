@@ -1,35 +1,22 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
-import { AuthShell } from "@/components/auth/auth-shell";
-import { LoginForm } from "@/components/auth/login-form";
-import { auth } from "@/lib/auth";
+import type { Metadata } from "next"
+import { LoginForm } from "@/features/account/auth-form"
+import { AuthPage } from "@/features/account/auth-page"
+import { redirectIfSignedIn } from "@/features/account/session"
+
+export const metadata: Metadata = { title: "Log in" }
 
 export default async function LoginPage() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (session) redirect("/dashboard");
-
+  await redirectIfSignedIn()
   return (
-    <AuthShell
-      eyebrow="Welcome back"
-      title="Log in to Fleent"
-      subtitle="Enter your details to continue."
-      footer={
-        <>
-          New here?{" "}
-          <Link
-            href="/signup"
-            className="font-semibold text-fleent-ink underline underline-offset-4 hover:text-fleent-orange"
-          >
-            Create an account
-          </Link>
-        </>
-      }
+    <AuthPage
+      title="Welcome back"
+      other={{
+        question: "New here?",
+        label: "Create an account",
+        href: "/signup",
+      }}
     >
       <LoginForm />
-    </AuthShell>
-  );
+    </AuthPage>
+  )
 }
