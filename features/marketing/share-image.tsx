@@ -21,7 +21,8 @@ const LETTER = 0.54
 /** What a link to a page looks like when shared: one color, a few huge words. */
 export async function shareImage(
   tone: keyof typeof TONES,
-  lines: [string] | [string, string]
+  lines: [string] | [string, string],
+  overlay?: React.ReactNode
 ) {
   const font = await readFile(
     join(process.cwd(), "app/fonts/instrument-sans-latin-600-normal.woff")
@@ -38,6 +39,7 @@ export async function shareImage(
         ...TONES[tone],
         width: "100%",
         height: "100%",
+        position: "relative",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -50,6 +52,7 @@ export async function shareImage(
       {lines.map((line) => (
         <div key={line}>{line}</div>
       ))}
+      {overlay}
     </div>,
     {
       ...size,
