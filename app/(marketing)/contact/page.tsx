@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import { PageTitle } from "@/features/marketing/parts"
 
-export const metadata: Metadata = { title: "Contact" }
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "A person reads every message.",
+}
 
 const INBOXES = [
   { title: "Anything at all", address: "hello@fleent.app" },

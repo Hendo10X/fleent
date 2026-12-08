@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import { PageTitle } from "@/features/marketing/parts"
 
-export const metadata: Metadata = { title: "Changelog" }
+export const metadata: Metadata = {
+  title: "Changelog",
+  description: "What changed in Fleent, and when.",
+}
 
 const RELEASES = [
   {

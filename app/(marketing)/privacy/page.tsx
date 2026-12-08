@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import { PageTitle, Passages } from "@/features/marketing/parts"
 
-export const metadata: Metadata = { title: "Privacy" }
+export const metadata: Metadata = {
+  title: "Privacy",
+  description: "What Fleent knows about you, and what it never does with it.",
+}
 
 const SECTIONS = [
   {

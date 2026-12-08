@@ -5,7 +5,11 @@ import { PageTitle, SectionTitle } from "@/features/marketing/parts"
 import { Plans } from "@/features/marketing/plans"
 import { Questions } from "@/features/marketing/questions"
 
-export const metadata: Metadata = { title: "Pricing" }
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "Start free. Upgrade when you want Fleent to do more of the starting.",
+}
 
 /** The cheapest plan each thing comes with decides which columns are ticked. */
 const PLAN_NAMES = ["Free", "Pro", "Team"] as const

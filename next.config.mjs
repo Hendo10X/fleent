@@ -11,7 +11,7 @@ const nextConfig = {
     return [
       { source: "/register", destination: "/signup", permanent: false },
       { source: "/demo", destination: "/", permanent: false },
-      { source: "/features/:path+", destination: "/features", permanent: false },
+      { source: "/features/:page((?!opengraph-image).+)", destination: "/features", permanent: false },
       {
         source: "/dashboard/timer",
         destination: "/dashboard/focus",

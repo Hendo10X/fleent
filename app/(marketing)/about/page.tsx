@@ -8,7 +8,10 @@ import { Stage } from "@/features/marketing/scenes/stage"
 import { TabsScene } from "@/features/marketing/scenes/tabs-scene"
 import { Statement } from "@/features/marketing/statement"
 
-export const metadata: Metadata = { title: "About" }
+export const metadata: Metadata = {
+  title: "About",
+  description: "Why we're building a study companion for students with ADHD.",
+}
 
 const PROBLEMS = [
   {

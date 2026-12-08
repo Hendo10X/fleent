@@ -16,10 +16,16 @@ const geist = localFont({
   variable: "--font-geist",
 })
 
+/** Shared links need full addresses. Without one, Next works out its own. */
+const site = process.env.BETTER_AUTH_URL
+
 export const metadata: Metadata = {
+  ...(site && { metadataBase: new URL(site) }),
   title: { default: "Fleent", template: "%s · Fleent" },
   description:
     "Upload your syllabus. Fleent plans the semester and starts the work. You just keep going.",
+  openGraph: { siteName: "Fleent", type: "website" },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({

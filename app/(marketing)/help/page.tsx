@@ -2,7 +2,10 @@ import type { Metadata } from "next"
 import { PageTitle } from "@/features/marketing/parts"
 import { Questions } from "@/features/marketing/questions"
 
-export const metadata: Metadata = { title: "Help" }
+export const metadata: Metadata = {
+  title: "Help",
+  description: "Answers to common questions about Fleent.",
+}
 
 export default function HelpPage() {
   return (

@@ -3,7 +3,10 @@ import { SignupForm } from "@/features/account/auth-form"
 import { AuthPage } from "@/features/account/auth-page"
 import { redirectIfSignedIn } from "@/features/account/session"
 
-export const metadata: Metadata = { title: "Create an account" }
+export const metadata: Metadata = {
+  title: "Create an account",
+  description: "Bring the assignment you have been avoiding.",
+}
 
 export default async function SignupPage() {
   await redirectIfSignedIn()
