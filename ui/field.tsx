@@ -59,3 +59,29 @@ export function Field({
     </div>
   )
 }
+
+/** A short list of choices, as the device already knows how to show it. */
+export function Select({
+  label,
+  options,
+  ...select
+}: {
+  label: string
+  options: { value: string; label: string }[]
+} & React.ComponentProps<"select">) {
+  const id = useId()
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-small font-medium">
+        {label}
+      </label>
+      <select id={id} {...select} className={clsx(CONTROL, "h-11")}>
+        {options.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}

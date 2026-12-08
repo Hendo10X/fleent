@@ -1,12 +1,12 @@
-import { MorningScene } from "@/features/marketing/scenes/chat-scene"
-import { FocusScene } from "@/features/marketing/scenes/focus-scene"
-import { NotesScene } from "@/features/marketing/scenes/notes-scene"
-import { OutlineScene } from "@/features/marketing/scenes/outline-scene"
-import { ReplanScene } from "@/features/marketing/scenes/replan-scene"
-import { Stage, type Tone } from "@/features/marketing/scenes/stage"
-import { StepsScene } from "@/features/marketing/scenes/steps-scene"
-import { SyllabusScene } from "@/features/marketing/scenes/syllabus-scene"
-import { WeekScene } from "@/features/marketing/scenes/week-scene"
+import { MorningScene } from "@/features/scenes/chat-scene"
+import { FocusScene } from "@/features/scenes/focus-scene"
+import { NotesScene } from "@/features/scenes/notes-scene"
+import { OutlineScene } from "@/features/scenes/outline-scene"
+import { ReplanScene } from "@/features/scenes/replan-scene"
+import { Stage, type Tone } from "@/features/scenes/stage"
+import { StepsScene } from "@/features/scenes/steps-scene"
+import { SyllabusScene } from "@/features/scenes/syllabus-scene"
+import { WeekScene } from "@/features/scenes/week-scene"
 
 type Stop = {
   id: string

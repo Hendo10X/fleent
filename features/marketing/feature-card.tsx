@@ -1,4 +1,4 @@
-import { Stage, type Tone } from "@/features/marketing/scenes/stage"
+import { Stage, type Tone } from "@/features/scenes/stage"
 
 export function FeatureCard({
   tone,

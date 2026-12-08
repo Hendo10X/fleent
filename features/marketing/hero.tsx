@@ -1,5 +1,5 @@
 import { PageTitle } from "@/features/marketing/parts"
-import { DashboardScene } from "@/features/marketing/scenes/dashboard-scene"
+import { DashboardScene } from "@/features/scenes/dashboard-scene"
 import { ButtonLink } from "@/ui/button"
 
 const HEADLINE = "The hardest part, already done."

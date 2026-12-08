@@ -1,5 +1,5 @@
-import { RefusalScene } from "@/features/marketing/scenes/chat-scene"
-import { Stage } from "@/features/marketing/scenes/stage"
+import { RefusalScene } from "@/features/scenes/chat-scene"
+import { Stage } from "@/features/scenes/stage"
 
 const TRUTHS = [
   {

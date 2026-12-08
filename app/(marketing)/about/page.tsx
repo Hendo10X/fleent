@@ -3,9 +3,9 @@ import Link from "next/link"
 import { ArrowRight } from "@phosphor-icons/react/ssr"
 import { Closing } from "@/features/marketing/closing"
 import { PageTitle, SectionTitle } from "@/features/marketing/parts"
-import { BlankPageScene } from "@/features/marketing/scenes/blank-page-scene"
-import { Stage } from "@/features/marketing/scenes/stage"
-import { TabsScene } from "@/features/marketing/scenes/tabs-scene"
+import { BlankPageScene } from "@/features/scenes/blank-page-scene"
+import { Stage } from "@/features/scenes/stage"
+import { TabsScene } from "@/features/scenes/tabs-scene"
 import { Statement } from "@/features/marketing/statement"
 
 export const metadata: Metadata = {

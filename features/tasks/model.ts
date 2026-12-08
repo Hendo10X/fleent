@@ -1,12 +1,89 @@
+import type { Day } from "@/lib/day"
+import type { Course } from "@/features/courses/model"
+
 export type Step = { id: string; title: string; done: boolean }
+
+export const KINDS = {
+  essay: {
+    label: "Essay",
+    effort: 3,
+    steps: [
+      "Read the brief and mark what it asks for",
+      "Write one messy sentence per section",
+      "Fill in the easiest section",
+      "Fill in the rest",
+      "Read it aloud and hand it in",
+    ],
+  },
+  exam: {
+    label: "Exam",
+    effort: 3,
+    steps: [
+      "List the topics it covers",
+      "Try five questions without notes",
+      "Go over your two shakiest topics",
+      "Do one past paper",
+    ],
+  },
+  problems: {
+    label: "Problem set",
+    effort: 2,
+    steps: [
+      "Read every question once",
+      "Do the easiest one",
+      "Do the next two",
+      "Finish and check your answers",
+    ],
+  },
+  lab: {
+    label: "Lab report",
+    effort: 2,
+    steps: [
+      "Gather your notes and results",
+      "Write up what you did",
+      "Make the tables and graphs",
+      "Write what it means and hand it in",
+    ],
+  },
+  presentation: {
+    label: "Presentation",
+    effort: 2,
+    steps: [
+      "Write the one thing people should remember",
+      "Sketch five slides on paper",
+      "Make the slides",
+      "Say it out loud once",
+    ],
+  },
+  reading: {
+    label: "Reading",
+    effort: 1,
+    steps: [
+      "Skim the headings",
+      "Read the first half",
+      "Read the rest and note three points",
+    ],
+  },
+  other: { label: "Something else", effort: 2, steps: [] },
+} as const satisfies Record<
+  string,
+  { label: string; effort: number; steps: readonly string[] }
+>
+
+export type Kind = keyof typeof KINDS
+export const KIND_NAMES = Object.keys(KINDS) as [Kind, ...Kind[]]
 
 export type Task = {
   id: string
   title: string
-  firstAction: string | null
+  kind: Kind
+  course: Course | null
+  dueOn: Day | null
   done: boolean
   steps: Step[]
 }
+
+export type TaskDraft = Pick<Task, "title" | "kind" | "course" | "dueOn">
 
 export const MAX_STEPS = 5
 
@@ -17,14 +94,8 @@ export type TaskChange =
   | { type: "set-step"; taskId: string; stepId: string; done: boolean }
   | { type: "add-steps"; taskId: string; steps: Step[] }
 
-export function newTask(title: string): Task {
-  return {
-    id: crypto.randomUUID(),
-    title,
-    firstAction: null,
-    done: false,
-    steps: [],
-  }
+export function newTask(draft: TaskDraft): Task {
+  return { ...draft, id: crypto.randomUUID(), done: false, steps: [] }
 }
 
 export function newStep(title: string): Step {
@@ -33,11 +104,12 @@ export function newStep(title: string): Step {
 
 /** The smallest thing to do next: an unfinished step, or the task itself. */
 export function nextMove(task: Task): string {
-  return (
-    task.steps.find((step) => !step.done)?.title ??
-    task.firstAction ??
-    task.title
-  )
+  return task.steps.find((step) => !step.done)?.title ?? task.title
+}
+
+/** Soonest first. Anything without a date comes last. */
+export function byDueDate(a: Task, b: Task): number {
+  return (a.dueOn ?? "9999").localeCompare(b.dueOn ?? "9999")
 }
 
 export function applyChange(tasks: Task[], change: TaskChange): Task[] {

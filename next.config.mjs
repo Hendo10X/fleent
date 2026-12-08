@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // A syllabus is at most 4 MB, plus room for the rest of the request.
+  experimental: {
+    serverActions: { bodySizeLimit: "4.4mb" },
+    // Thousands of icons in one file; only the ones in use should load.
+    optimizePackageImports: ["@hugeicons/core-free-icons"],
+  },
+  serverExternalPackages: ["mammoth"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "utfs.io", pathname: "/f/**" },

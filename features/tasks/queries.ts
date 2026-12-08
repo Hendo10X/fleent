@@ -1,48 +1,56 @@
 import "server-only"
-import { and, asc, desc, eq, gte, ne, or } from "drizzle-orm"
+import { and, asc, desc, eq, gte, ne, or, type SQL } from "drizzle-orm"
 import { db } from "@/db"
-import { ensureTaskColumns } from "@/db/ensure-task-columns"
-import { tasks } from "@/db/schema"
-import { withSteps, type Task } from "@/features/tasks/model"
-
-type Row = typeof tasks.$inferSelect
+import { ensureSchema } from "@/db/ensure-schema"
+import { courses, tasks } from "@/db/schema"
+import { KINDS, withSteps, type Kind, type Task } from "@/features/tasks/model"
 
 /** Everything open, plus what was finished in the last four weeks. */
 export async function listTasks(userId: string): Promise<Task[]> {
-  await ensureTaskColumns()
   const since = new Date()
   since.setDate(since.getDate() - 28)
-
-  const rows = await db
-    .select()
-    .from(tasks)
-    .where(
-      and(
-        eq(tasks.userId, userId),
-        or(ne(tasks.status, "completed"), gte(tasks.completedAt, since))
-      )
+  return toTasks(
+    await findRows(
+      userId,
+      or(ne(tasks.status, "completed"), gte(tasks.completedAt, since))
     )
-    .orderBy(asc(tasks.sortOrder), desc(tasks.createdAt))
-  return toTasks(rows)
+  )
 }
 
 export async function findTask(
   userId: string,
   id: string
 ): Promise<Task | null> {
-  await ensureTaskColumns()
-  const rows = await db
-    .select()
-    .from(tasks)
-    .where(
-      and(
-        eq(tasks.userId, userId),
-        or(eq(tasks.id, id), eq(tasks.parentId, id))
-      )
-    )
-    .orderBy(asc(tasks.sortOrder), desc(tasks.createdAt))
+  const rows = await findRows(
+    userId,
+    or(eq(tasks.id, id), eq(tasks.parentId, id))
+  )
   return toTasks(rows).find((task) => task.id === id) ?? null
 }
+
+async function findRows(userId: string, where: SQL | undefined) {
+  await ensureSchema()
+  return db
+    .select({
+      id: tasks.id,
+      title: tasks.title,
+      kind: tasks.taskType,
+      parentId: tasks.parentId,
+      dueOn: tasks.dueOn,
+      status: tasks.status,
+      courseId: courses.id,
+      courseName: courses.name,
+    })
+    .from(tasks)
+    .leftJoin(
+      courses,
+      and(eq(courses.id, tasks.courseId), eq(courses.userId, userId))
+    )
+    .where(and(eq(tasks.userId, userId), where))
+    .orderBy(asc(tasks.sortOrder), desc(tasks.createdAt))
+}
+
+type Row = Awaited<ReturnType<typeof findRows>>[number]
 
 function toTasks(rows: Row[]): Task[] {
   const rootIds = new Set(rows.filter((r) => !r.parentId).map((r) => r.id))
@@ -57,7 +65,12 @@ function toTasks(rows: Row[]): Task[] {
         {
           id: row.id,
           title: row.title,
-          firstAction: row.firstAction,
+          kind: toKind(row.kind),
+          course:
+            row.courseId && row.courseName
+              ? { id: row.courseId, name: row.courseName }
+              : null,
+          dueOn: row.dueOn,
           done: row.status === "completed",
           steps: [],
         },
@@ -70,4 +83,9 @@ function toTasks(rows: Row[]): Task[] {
           }))
       )
     )
+}
+
+/** The column is older than the list of kinds and holds other values too. */
+function toKind(value: string | null): Kind {
+  return value !== null && value in KINDS ? (value as Kind) : "other"
 }

@@ -1,11 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { X } from "@phosphor-icons/react"
+import { Cancel01Icon } from "@hugeicons/core-free-icons"
 import { breakDown } from "@/features/tasks/actions"
 import { newStep, type Step } from "@/features/tasks/model"
 import { Button, IconButton } from "@/ui/button"
 import { Input } from "@/ui/field"
+import { Icon } from "@/ui/icon"
 
 type State =
   | { kind: "loading" }
@@ -93,7 +94,7 @@ export function BreakdownPanel({
               setSteps(state.steps.filter((other) => other.id !== step.id))
             }
           >
-            <X className="size-5" />
+            <Icon of={Cancel01Icon} />
           </IconButton>
         </div>
       ))}

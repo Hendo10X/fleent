@@ -2,11 +2,17 @@
 
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { Trash } from "@phosphor-icons/react"
+import { Add01Icon, Delete02Icon } from "@hugeicons/core-free-icons"
 import { toast } from "sonner"
 import { z } from "zod"
+import { NotesScene } from "@/features/scenes/notes-scene"
+import { Stage } from "@/features/scenes/stage"
+import type { View } from "@/features/shell/preferences"
+import { useView } from "@/features/shell/view-choice"
 import { readDevice, writeDevice } from "@/lib/device-storage"
 import { Button, IconButton } from "@/ui/button"
+import { Empty } from "@/ui/empty"
+import { Icon } from "@/ui/icon"
 import { Screen } from "@/ui/screen"
 
 const Note = z.object({
@@ -39,8 +45,15 @@ function useNotes(storageKey: string) {
   return [notes, save] as const
 }
 
-export function NotesScreen({ storageKey }: { storageKey: string }) {
+export function NotesScreen({
+  storageKey,
+  view: initialView,
+}: {
+  storageKey: string
+  view: View
+}) {
   const [notes, save] = useNotes(storageKey)
+  const [view, viewChoice] = useView(initialView)
   if (notes === null) return <Screen title="Notes">{null}</Screen>
 
   const add = () =>
@@ -56,13 +69,43 @@ export function NotesScreen({ storageKey }: { storageKey: string }) {
     )
 
   return (
-    <Screen title="Notes">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-ink-soft">Kept on this device only.</p>
-        <Button onClick={add}>New note</Button>
-      </div>
+    <Screen
+      title="Notes"
+      actions={
+        notes.length > 0 && (
+          <>
+            {viewChoice}
+            <Button variant="dark" onClick={add}>
+              <Icon of={Add01Icon} className="size-4" />
+              New note
+            </Button>
+          </>
+        )
+      }
+    >
+      {notes.length === 0 && (
+        <Empty
+          picture={
+            <Stage tone="yellow">
+              <NotesScene />
+            </Stage>
+          }
+          title="Get it out of your head"
+          body="A stray thought goes here, and you go back to work. Kept on this device."
+        >
+          <Button size="lg" onClick={add}>
+            Write one down
+          </Button>
+        </Empty>
+      )}
 
-      <ul className="flex flex-col gap-4">
+      <ul
+        className={
+          view === "grid"
+            ? "grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            : "flex max-w-2xl flex-col gap-3"
+        }
+      >
         <AnimatePresence initial={false} mode="popLayout">
           {notes.map((note) => (
             <motion.li
@@ -83,11 +126,14 @@ export function NotesScreen({ storageKey }: { storageKey: string }) {
                 />
                 <IconButton
                   label={`Delete ${note.title || "note"}`}
-                  onClick={() =>
+                  onClick={() => {
                     save(notes.filter((other) => other.id !== note.id))
-                  }
+                    toast.success("Note deleted", {
+                      action: { label: "Undo", onClick: () => save(notes) },
+                    })
+                  }}
                 >
-                  <Trash className="size-5" />
+                  <Icon of={Delete02Icon} />
                 </IconButton>
               </div>
               <textarea

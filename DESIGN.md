@@ -37,22 +37,41 @@ lines. Support copy stays under 80 characters so it always sets in two.
 ## Shape and motion
 
 Radius: `control` 8, `card` 16, `panel` 24. Grouping comes from space first,
-then `surface`. No borders, dividers or shadows.
+then `surface`. No borders or dividers.
 
 Motion explains a change of state, eases out over 150 to 250ms, and respects
 reduced motion. `press` gives a control its hover and pressed feedback.
 
 ## Scenes
 
-Cards on the landing page show the product using itself. A scene is a list of
-beats (`features/marketing/scenes`), plays only on screen, loops, and rests on
+Cards on the landing page, onboarding and empty states show the product using itself. A scene is a list of
+beats (`features/scenes`), plays only on screen, loops, and rests on
 its finished picture under reduced motion. One white screen, one idea. Things rise
 from behind an edge or grow from a corner; they never fade in.
 
 ## App frame
 
-Desktop has a labelled sidebar on grey and the work on a white sheet. Phones have
-a top bar and four labelled tabs, edge to edge. Nothing floats.
+Desktop: a sidebar on grey, the work on a white sheet. Top to bottom the sidebar
+is you (account, notifications), search, places with courses nested under
+Courses, one dismissible suggestion, then settings. Ctrl B closes it to icons,
+Ctrl K searches. Phones open the same sidebar as a drawer
+from the menu button. Nothing is docked to the bottom.
+
+Every screen is a `Screen`: its name on the left, its actions on the right.
+Lists that can be long offer grid or list (`useView`), and `Tabs` split them
+instead of stacking sections. Choices like these live in cookies, so a page loads
+the way it was left.
+
+Anything with nothing in it is an `Empty`: a scene of what will be there and one
+way to start. Anything that happens says so in a toast, with Undo where it can be
+undone. App icons are Hugeicons through `ui/icon`.
+
+Menus and dialogs use `shadow-pop`, the only shadow, because they truly float.
+
+## The plan
+
+Nothing about the plan is stored. `schedule` works it out from the due dates and
+today, so a missed step has already moved and there is no overdue state.
 
 ## Left out on purpose
 

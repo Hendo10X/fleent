@@ -17,6 +17,7 @@
   --color-purple: #a500ff;
   --color-yellow: #ffcb00;
   --color-red: #ff3600;
+  --color-scrim: rgb(0 0 0 / 0.3);
 
   --text-*: initial;
   --text-small: 13px;
@@ -40,6 +41,7 @@
   --radius-panel: 24px;
 
   --shadow-*: initial;
+  --shadow-pop: 0 12px 40px rgb(0 0 0 / 0.12);
 
   --ease-*: initial;
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);

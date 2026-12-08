@@ -1,22 +1,30 @@
 import { clsx } from "clsx"
 
 /**
- * The frame every app screen sits in. Titles line up from screen to screen;
- * only an overview uses the full width.
+ * The frame every app screen sits in: its name on the left, what you can do
+ * here on the right.
  */
 export function Screen({
   title,
-  wide = false,
+  actions,
+  narrow = false,
   children,
 }: {
   title: string
-  wide?: boolean
+  actions?: React.ReactNode
+  /** For reading and forms. */
+  narrow?: boolean
   children: React.ReactNode
 }) {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pt-4 pb-28 sm:px-6 md:px-10 md:py-12">
-      <h1 className="text-title">{title}</h1>
-      <div className={clsx("mt-8 flex flex-col gap-8", !wide && "max-w-xl")}>
+    <main className="mx-auto w-full max-w-6xl px-4 pt-2 pb-16 sm:px-6 md:px-10 md:pt-8 md:pb-16">
+      <header className="flex min-h-11 items-center justify-between gap-4">
+        <h1 className="min-w-0 text-title wrap-anywhere">{title}</h1>
+        {actions && (
+          <div className="flex shrink-0 items-center gap-2">{actions}</div>
+        )}
+      </header>
+      <div className={clsx("mt-6 flex flex-col gap-8", narrow && "max-w-xl")}>
         {children}
       </div>
     </main>

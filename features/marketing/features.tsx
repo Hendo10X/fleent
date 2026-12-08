@@ -1,9 +1,9 @@
 import { FeatureCard } from "@/features/marketing/feature-card"
 import { SectionTitle } from "@/features/marketing/parts"
-import { OutlineScene } from "@/features/marketing/scenes/outline-scene"
-import { ReplanScene } from "@/features/marketing/scenes/replan-scene"
+import { OutlineScene } from "@/features/scenes/outline-scene"
+import { ReplanScene } from "@/features/scenes/replan-scene"
 import { ButtonLink } from "@/ui/button"
-import { SyllabusScene } from "@/features/marketing/scenes/syllabus-scene"
+import { SyllabusScene } from "@/features/scenes/syllabus-scene"
 
 export function Features() {
   return (

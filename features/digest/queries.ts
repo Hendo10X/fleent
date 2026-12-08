@@ -1,7 +1,7 @@
 import "server-only"
 import { and, count, desc, eq, gte, isNull } from "drizzle-orm"
 import { db } from "@/db"
-import { ensureTaskColumns } from "@/db/ensure-task-columns"
+import { ensureSchema } from "@/db/ensure-schema"
 import { tasks } from "@/db/schema"
 
 export type Digest = {
@@ -11,7 +11,7 @@ export type Digest = {
 
 /** The last seven days. Steps count toward their task, not on their own. */
 export async function getDigest(userId: string): Promise<Digest> {
-  await ensureTaskColumns()
+  await ensureSchema()
   const since = new Date()
   since.setDate(since.getDate() - 7)
   const mine = and(eq(tasks.userId, userId), isNull(tasks.parentId))

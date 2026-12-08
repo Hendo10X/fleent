@@ -4,19 +4,15 @@ import { revalidatePath } from "next/cache"
 import { and, eq, or } from "drizzle-orm"
 import { z } from "zod"
 import { db } from "@/db"
-import { ensureTaskColumns } from "@/db/ensure-task-columns"
-import { tasks } from "@/db/schema"
+import { ensureSchema } from "@/db/ensure-schema"
+import { courses, tasks } from "@/db/schema"
 import { UserError, userAction } from "@/features/account/user-action"
 import { suggestSteps } from "@/features/tasks/breakdown"
+import { taskInput, title } from "@/features/tasks/input"
 import { MAX_STEPS } from "@/features/tasks/model"
+import { taskRows } from "@/features/tasks/rows"
 
 const id = z.string().min(1).max(64)
-const title = z
-  .string()
-  .trim()
-  .min(1, "Give it a name first.")
-  .max(200, "Keep it under 200 characters.")
-
 const statusOf = (done: boolean) =>
   done
     ? { status: "completed" as const, completedAt: new Date() }
@@ -25,10 +21,18 @@ const statusOf = (done: boolean) =>
 const refresh = () => revalidatePath("/dashboard", "layout")
 
 export const addTask = userAction(
-  z.object({ id: z.uuid(), title }),
-  async (input, user) => {
-    await ensureTaskColumns()
-    await db.insert(tasks).values({ ...input, userId: user.id })
+  taskInput.extend({ courseId: id.nullable() }),
+  async ({ courseId, ...task }, user) => {
+    await ensureSchema()
+    if (courseId !== null) {
+      const [course] = await db
+        .select({ id: courses.id })
+        .from(courses)
+        .where(and(eq(courses.userId, user.id), eq(courses.id, courseId)))
+        .limit(1)
+      if (!course) throw new UserError("That course is gone.")
+    }
+    await db.insert(tasks).values(taskRows(task, { userId: user.id, courseId }))
     refresh()
   }
 )
@@ -36,7 +40,7 @@ export const addTask = userAction(
 export const removeTask = userAction(
   z.object({ taskId: id }),
   async ({ taskId }, user) => {
-    await ensureTaskColumns()
+    await ensureSchema()
     await db
       .delete(tasks)
       .where(
@@ -53,7 +57,7 @@ export const removeTask = userAction(
 export const setTaskDone = userAction(
   z.object({ taskId: id, done: z.boolean() }),
   async ({ taskId, done }, user) => {
-    await ensureTaskColumns()
+    await ensureSchema()
     await db
       .update(tasks)
       .set(statusOf(done))
@@ -71,7 +75,7 @@ export const setTaskDone = userAction(
 export const setStepDone = userAction(
   z.object({ taskId: id, stepId: id, done: z.boolean() }),
   async ({ taskId, stepId, done }, user) => {
-    await ensureTaskColumns()
+    await ensureSchema()
     const mine = eq(tasks.userId, user.id)
 
     await db
@@ -102,9 +106,9 @@ export const addSteps = userAction(
       .max(MAX_STEPS),
   }),
   async ({ taskId, steps }, user) => {
-    await ensureTaskColumns()
+    await ensureSchema()
     const [task] = await db
-      .select({ id: tasks.id })
+      .select({ courseId: tasks.courseId })
       .from(tasks)
       .where(and(eq(tasks.userId, user.id), eq(tasks.id, taskId)))
       .limit(1)
@@ -115,6 +119,7 @@ export const addSteps = userAction(
         ...step,
         userId: user.id,
         parentId: taskId,
+        courseId: task.courseId,
         sortOrder: index,
       }))
     )

@@ -1,6 +1,7 @@
 import {
   boolean,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -95,9 +96,38 @@ export const tasks = pgTable("tasks", {
    * (see `features/tasks/actions.ts`).
    */
   parentId: text("parent_id"),
+  /** Steps carry their task's course, so a course can be deleted in one go. */
+  courseId: text("course_id"),
+  /** YYYY-MM-DD. A due date is a day, not a moment, so it has no time zone. */
+  dueOn: text("due_on"),
+  /** The line of the syllabus the date came from. */
+  sourceQuote: text("source_quote"),
+  /** What Fleent prepared. Parsed where it is read. */
+  prep: jsonb("prep"),
+  /** What the student has written. */
+  draft: text("draft"),
   createdAt: timestamp("created_at")
     .$defaultFn(() => new Date())
     .notNull(),
+});
+
+export const courses = pgTable("courses", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => new Date())
+    .notNull(),
+});
+
+/** A row here means the student has been through onboarding. */
+export const studySettings = pgTable("study_settings", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  dailyMinutes: integer("daily_minutes").notNull(),
 });
 
 export const streaks = pgTable(

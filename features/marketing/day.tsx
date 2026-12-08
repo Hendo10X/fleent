@@ -9,11 +9,11 @@ import {
 } from "motion/react"
 import { clsx } from "clsx"
 import { SectionTitle } from "@/features/marketing/parts"
-import { MorningScene } from "@/features/marketing/scenes/chat-scene"
-import { FocusScene } from "@/features/marketing/scenes/focus-scene"
-import { Stage, type Tone } from "@/features/marketing/scenes/stage"
+import { MorningScene } from "@/features/scenes/chat-scene"
+import { FocusScene } from "@/features/scenes/focus-scene"
+import { Stage, type Tone } from "@/features/scenes/stage"
 import { easeSnap } from "@/ui/motion-root"
-import { WeekScene } from "@/features/marketing/scenes/week-scene"
+import { WeekScene } from "@/features/scenes/week-scene"
 
 const MOMENTS: {
   title: string
